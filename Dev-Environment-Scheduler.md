@@ -62,5 +62,5 @@ aws ssm get-parameter --name /development/optinist/schedule-override \
 
 ## Detailed Documentation
 
-- User guide: [`infrastructure/documentation/DEV_SCHEDULE_GUIDE.md`](../infrastructure/documentation/DEV_SCHEDULE_GUIDE.md)
-- Technical review: [`infrastructure/terraform/reports/dev-scheduler-implementation-review.md`](../infrastructure/terraform/reports/dev-scheduler-implementation-review.md)
+- User guide: [`infrastructure/documentation/DEV_SCHEDULE_GUIDE.md`](https://github.com/arayabrain/araya-optinist/blob/develop-subscription/infrastructure/documentation/DEV_SCHEDULE_GUIDE.md)
+- Technical review: [`infrastructure/terraform/reports/dev-scheduler-implementation-review.md`](https://github.com/arayabrain/araya-optinist/blob/develop-subscription/infrastructure/terraform/reports/dev-scheduler-implementation-review.md)
