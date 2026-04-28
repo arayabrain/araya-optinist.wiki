@@ -237,8 +237,12 @@
 | 個別リリースの作業手順・チェックリスト・作業ログ | GitHub Issue（子・ラベル `release-procedure`、Sub-issueとして親に紐付け） | リリース手順issueテンプレートを使用 |
 
 ### 12.1 issueテンプレートの配置
-- `.github/ISSUE_TEMPLATE/release-request.md` — 親issue用
-- `.github/ISSUE_TEMPLATE/release-procedure.md` — 子issue用
+- Release request template (親issue用)
+  - [[Release Procedure ‐ Release Procedure Template]]
+  - `.github/ISSUE_TEMPLATE/release-request.md`
+- Release procedure template (子issue用)
+  - [[Release Procedure ‐ Release Request Template]]
+  - `.github/ISSUE_TEMPLATE/release-procedure.md` — 子issue用
 
 ### 12.2 リリース履歴の参照方法
 - 過去のリリースを一覧する場合: ラベル `release` でフィルタ（親issueのみが表示される）
