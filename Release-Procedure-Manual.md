@@ -242,7 +242,7 @@
   - `.github/ISSUE_TEMPLATE/release-request.md`
 - Release procedure template (子issue用)
   - [[Release Procedure ‐ Release Procedure Template]]
-  - `.github/ISSUE_TEMPLATE/release-procedure.md` — 子issue用
+  - `.github/ISSUE_TEMPLATE/release-procedure.md`
 
 ### 12.2 リリース履歴の参照方法
 - 過去のリリースを一覧する場合: ラベル `release` でフィルタ（親issueのみが表示される）
