@@ -238,10 +238,10 @@
 
 ### 12.1 issueテンプレートの配置
 - Release request template (親issue用)
-  - [[Release Procedure ‐ Release Procedure Template]]
+  - [[Release Procedure ‐ Release Request Template]]
   - `.github/ISSUE_TEMPLATE/release-request.md`
 - Release procedure template (子issue用)
-  - [[Release Procedure ‐ Release Request Template]]
+  - [[Release Procedure ‐ Release Procedure Template]]
   - `.github/ISSUE_TEMPLATE/release-procedure.md` — 子issue用
 
 ### 12.2 リリース履歴の参照方法
