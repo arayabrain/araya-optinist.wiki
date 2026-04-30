@@ -1,8 +1,8 @@
 ```
 ---
 name: Release Request
-about: リリース申請・承認用issue
-title: "[Release] vX.Y.Z リリース申請"
+about: Issue for release request and approval
+title: "[Release] vX.Y.Z release request"
 labels: release
 assignees: ''
 ---
