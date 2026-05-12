@@ -1,7 +1,7 @@
 本ドキュメントは、本システムのリリース運用に関するポリシーと標準フローを定義する。
-個別リリースの実施は、本マニュアルに従い、リリース申請issue（親）とリリース手順issue（子・Sub-issue）を利用して行う。
+個別リリースの実施は、本マニュアルに従い、リリース申請issueとリリース手順スプレッドシートを利用して行う。
 
-設置場所の想定: GitHub Wiki（変わらない知識として保管。個別リリースのログはissueに残す）
+設置場所の想定: GitHub Wiki（変わらない知識として保管。個別リリースのログはissue・スプレッドシートに残す）
 
 ---
 
@@ -19,7 +19,8 @@
 
 | 役割 | 責任範囲 |
 | --- | --- |
-| リリース担当者 (Release Engineer) | リリース申請issue・手順issueの作成、作業実施、ログ記録、完了アナウンス |
+| リリース担当者 (Release Engineer) | リリース申請issue・手順スプレッドシートの作成、作業実施、ログ記録、完了アナウンス |
+| リリース作業支援者 (Support Engineer) | リリース担当者の作業を支援する：準備や作業の分担 |
 | 承認者 (Approver) | 申請内容のレビューと承認、リリース判断 |
 | テスト担当者 (QA) | リリース前テストの実施と結果報告 |
 | オンコール担当者 | リリース後の監視、障害発生時の一次対応 |
@@ -52,37 +53,35 @@
 
 ---
 
-## 5. issueの構成（親子構造）
+## 5. リリース管理の構成（issue + スプレッドシート）
 
-本運用では、1リリースにつき以下の2 issueを作成する。GitHubのSub-issues機能を用いて親子関係を明示する。
+本運用では、1リリースにつき以下の2点を用意する。
 
-### 5.1 親issue: リリース申請issue（release request）
+### 5.1 リリース申請issue（release request）
 - ラベル: `release`
 - 役割: リリースの申請・承認・全体管理
 - 主な記載内容:
   - リリース概要（バージョン、種別、リスクレベル、実施日時、体制）
   - 対象ブランチ・コミットSHA・tag
-  - 関連リンク（GitHub Release、Milestone、テスト結果、子issue）
+  - 関連リンク（GitHub Release、Milestone、テスト結果、リリース手順スプレッドシート）
   - 影響範囲とリスク評価
   - 事前告知の状況
   - 承認チェックリストと承認記録
   - 完了報告
 
-### 5.2 子issue: リリース手順issue（release procedure）
-- ラベル: `release-procedure`
-- 親issueに対するSub-issueとして作成
+### 5.2 リリース手順スプレッドシート（release procedure）
+- 管理場所: [Release Procedure Sheet](https://docs.google.com/spreadsheets/d/1kNoUk3ZCr2rAPmf_xu87VxcVXrTo4Tlg/)
 - 役割: リリース当日の作業手順とチェックリスト、作業ログ
-- 主な記載内容:
-  - 各ステップ（作業時間、担当者、作業内容、完了条件、チェックボックス）
+- リリースごとにシートを作成し、以下を記載する:
+  - 各ステップ（作業時間、担当者、作業内容、完了条件、チェック欄）
   - 切り戻し判断基準と切り戻し手順
-  - 作業ログ（コメントで記録）
+  - 作業ログ
 
-### 5.3 親子関係の運用ルール
-- 親issue作成後、Sub-issueとして子issueを作成し紐付ける
-- 親issueの本文「関連リンク」に子issueへの参照を必ず含める
-- 子issueから親issueへの参照も本文に含める（双方向リンク）
-- close順序: 子issue → 親issue の順でcloseする
-- リリース履歴を一覧する場合、親issue（ラベル `release`）で検索する
+### 5.3 運用ルール
+- リリース申請issueの「関連リンク」に、該当リリースのスプレッドシートURLを必ず含める
+- スプレッドシート上にも、対応するリリース申請issueへのリンクを記載する（双方向リンク）
+- close順序: スプレッドシートの全ステップ完了 → リリース申請issueをclose
+- リリース履歴を一覧する場合、ラベル `release` でissueを検索する
 
 ---
 
@@ -92,15 +91,15 @@
 [1] 事前準備
      ├─ 対象範囲の確定（Milestone整理、ブランチ/タグ確定）
      ├─ GitHub Release を pre-release で作成（release notes記載）
-     ├─ リリース申請issue（親）を作成
-     ├─ リリース手順issue（子・Sub-issue）を作成し、親に紐付け
+     ├─ リリース申請issueを作成
+     ├─ リリース手順スプレッドシートに該当リリースのシートを作成し、issueと相互リンク
      └─ ステージングでのテスト実施
             │
             ▼
 [2] 承認フロー
-     ├─ 親issueの承認チェックリストに基づきレビュー
-     │  （子issueの手順内容も承認対象として確認）
-     └─ 親issueで承認取得
+     ├─ リリース申請issueの承認チェックリストに基づきレビュー
+     │  （スプレッドシートの手順内容も承認対象として確認）
+     └─ リリース申請issueで承認取得
             │
             ▼
 [3] 事前告知（必要時）
@@ -109,8 +108,8 @@
             │
             ▼
 [4] リリース作業実施
-     ├─ 子issueの手順に従い作業実施・チェックリスト消し込み
-     ├─ 各ステップの作業ログを子issueコメントに記録
+     ├─ スプレッドシートの手順に従い作業実施・チェック欄を消し込み
+     ├─ 各ステップの作業ログをスプレッドシートに記録
      └─ 異常時は切り戻し判断基準に従い対応
             │
             ▼
@@ -122,8 +121,7 @@
             ▼
 [6] 完了アナウンスとクローズ
      ├─ 完了アナウンス
-     ├─ 子issue（手順）をclose
-     ├─ 親issue（申請）に完了報告コメントを記載しclose
+     ├─ リリース申請issueに完了報告コメントを記載しclose
      └─ Milestoneをclose
 ```
 
@@ -145,10 +143,10 @@
   - DBマイグレーションの有無
   - 想定ダウンタイムの有無
 
-### 7.3 issueの作成
-- 親issue（リリース申請）をテンプレートから作成
-- 子issue（リリース手順）をテンプレートから作成し、親issueにSub-issueとして紐付け
-- 親issueに子issueへのリンクを記載、子issueに親issueへのリンクを記載
+### 7.3 issueとスプレッドシートの作成
+- リリース申請issueをテンプレートから作成
+- [Release Procedure Sheet](https://docs.google.com/spreadsheets/d/1kNoUk3ZCr2rAPmf_xu87VxcVXrTo4Tlg/) に該当リリースのシートを作成
+- リリース申請issueにスプレッドシートへのリンクを記載、スプレッドシートにissueへのリンクを記載（双方向リンク）
 
 ### 7.4 リリース前テスト
 ステージング環境で以下を実施し、結果を記録する:
@@ -160,10 +158,10 @@
 
 ## 8. 承認の観点
 
-承認者は親issueにて以下を確認する。子issue（手順）の内容も承認対象として参照する。
+承認者はリリース申請issueにて以下を確認する。スプレッドシートの手順内容も承認対象として参照する。
 
 - [ ] **リリース内容**: GitHub Release（pre-release）のrelease notesが妥当
-- [ ] **リリース手順（子issue）**: ステップ、所要時間、担当者、切り戻し手順が記載されている
+- [ ] **リリース手順（スプレッドシート）**: ステップ、所要時間、担当者、切り戻し手順が記載されている
 - [ ] **Milestone**: 紐づく全issue/PRがclose済み・対象ブランチにマージ済み
 - [ ] **対象ブランチ/コミットSHA/tag**: 明示され、pre-releaseと一致している
 - [ ] **テスト結果**: ステージングでのテストが完了し、コミットSHAがリリース対象と一致
@@ -203,7 +201,7 @@
 ### 10.2 判断と実行
 - リリース後の監視期間（通常30分〜2時間）内で、リリース担当者と承認者が判断する
 - 判断の猶予時間: 異常検知から30分以内に切り戻し or 継続調査を判断
-- 切り戻し手順は事前に子issue（リリース手順）に記載しておく
+- 切り戻し手順は事前にリリース手順スプレッドシートに記載しておく
 
 ### 10.3 マイグレーションを伴う場合
 - 原則として **forward-only migration**（切り戻しは新たなパッチリリースで対応）を推奨
@@ -233,20 +231,19 @@
 | リリース運用ポリシー（本ドキュメント） | GitHub Wiki | 変わらない知識・原則の集約 |
 | リリース内容・成果物 | GitHub Releases | release notes、配布物 |
 | リリースに含まれる変更の束 | GitHub Milestone | 対象issue/PRの一覧 |
-| 個別リリースの申請・承認・全体管理 | GitHub Issue（親・ラベル `release`） | リリース申請issueテンプレートを使用 |
-| 個別リリースの作業手順・チェックリスト・作業ログ | GitHub Issue（子・ラベル `release-procedure`、Sub-issueとして親に紐付け） | リリース手順issueテンプレートを使用 |
+| 個別リリースの申請・承認・全体管理 | GitHub Issue（ラベル `release`） | リリース申請issueテンプレートを使用 |
+| 個別リリースの作業手順・チェックリスト・作業ログ | [Release Procedure Sheet](https://docs.google.com/spreadsheets/d/1kNoUk3ZCr2rAPmf_xu87VxcVXrTo4Tlg/)（リリースごとにシートを作成） | スプレッドシートで手順管理 |
 
-### 12.1 issueテンプレートの配置
-- Release request template (親issue用)
+### 12.1 テンプレートの配置
+- Release request template（リリース申請issue用）
   - [[Release Procedure ‐ Release Request Template]]
   - `.github/ISSUE_TEMPLATE/release-request.md`
-- Release procedure template (子issue用)
-  - [[Release Procedure ‐ Release Procedure Template]]
-  - `.github/ISSUE_TEMPLATE/release-procedure.md`
+- Release procedure template（リリース手順スプレッドシート用）
+  - [Release Procedure Sheet](https://docs.google.com/spreadsheets/d/1kNoUk3ZCr2rAPmf_xu87VxcVXrTo4Tlg/) 内のテンプレートシートを複製して使用
 
 ### 12.2 リリース履歴の参照方法
-- 過去のリリースを一覧する場合: ラベル `release` でフィルタ（親issueのみが表示される）
-- 特定リリースの作業詳細を見る場合: 親issueから子issue（Sub-issue）にリンクをたどる
+- 過去のリリースを一覧する場合: ラベル `release` でissueをフィルタ
+- 特定リリースの作業詳細を見る場合: リリース申請issueからスプレッドシートへリンクをたどる
 
 ---
 
@@ -256,3 +253,4 @@
 | --- | --- | --- | --- |
 | 1.0 | YYYY-MM-DD | 初版作成 | |
 | 1.1 | YYYY-MM-DD | 案B（親issue + Sub-issue構造）に対応 | |
+| 1.2 | 2025-05-13 | リリース手順の管理を子issue（Sub-issue）からスプレッドシートへ移行 | |
