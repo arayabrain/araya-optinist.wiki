@@ -17,7 +17,7 @@ assignees: ''
 | リスクレベル | Low / Medium / High |
 | 予定実施日時 | YYYY-MM-DD HH:MM (JST) 〜 HH:MM |
 | リリース担当者 | @username |
-| リリース支援者 | @username |
+| 作業支援者 | @username |
 | 承認者 | @username |
 | QA担当者 | @username |
 | オンコール担当者 | @username |
