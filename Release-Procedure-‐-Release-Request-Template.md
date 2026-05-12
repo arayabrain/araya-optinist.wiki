@@ -13,6 +13,7 @@ assignees: ''
 | 項目 | 内容 |
 | --- | --- |
 | バージョン | `vX.Y.Z` |
+| リリース内容（GitHub Release） | {URL} |
 | リリース種別 | MAJOR / MINOR / PATCH |
 | リスクレベル | Low / Medium / High |
 | 予定実施日時 | YYYY-MM-DD HH:MM (JST) 〜 HH:MM |
@@ -36,9 +37,8 @@ assignees: ''
 
 ## 関連リンク
 
-- [ ] リリース内容（GitHub Release pre-release）: <!-- URL -->
-- [ ] リリース手順（詳細issue）: #<!-- issue番号 -->
 - [ ] Milestone: <!-- URL -->
+- [ ] リリース手順（詳細issue）: #<!-- issue番号 -->
 - [ ] テスト結果: <!-- URL またはissue/コメントへのリンク -->
 - [ ] メンテナンス告知（必要時）: <!-- URL -->
 
