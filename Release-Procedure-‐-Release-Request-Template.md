@@ -17,7 +17,7 @@ assignees: ''
 | リスクレベル | Low / Medium / High |
 | 予定実施日時 | YYYY-MM-DD HH:MM (JST) 〜 HH:MM |
 | リリース担当者 | @username |
-| 作業支援者 | @username |
+| リリース作業支援者 | @username |
 | 承認者 | @username |
 | QA担当者 | @username |
 | オンコール担当者 | @username |
@@ -30,7 +30,7 @@ assignees: ''
 | --- | --- |
 | 対象ブランチ | `main` |
 | 対象コミットSHA | `xxxxxxx`（短縮形）/ `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`（フル） |
-| 付与するtag | `vX.Y.Z` |
+| 付与するversion tag | `vX.Y.Z` |
 
 ---
 
