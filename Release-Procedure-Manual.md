@@ -70,7 +70,7 @@
   - 完了報告
 
 ### 5.2 リリース手順スプレッドシート（release procedure）
-- 管理場所: [Release Procedure Sheet](https://docs.google.com/spreadsheets/d/1kNoUk3ZCr2rAPmf_xu87VxcVXrTo4Tlg/)
+- 管理場所: [Release Procedure Sheets](https://drive.google.com/drive/folders/1luZzkWaMYuBZ0ACmQmFzYmv5XPh4c_ST) > `Release Procedure Sheet_Template`
 - 役割: リリース当日の作業手順とチェックリスト、作業ログ
 - リリースごとにシートを作成し、以下を記載する:
   - 各ステップ（作業時間、担当者、作業内容、完了条件、チェック欄）
@@ -174,7 +174,7 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
 
 ### 7.3 issueとスプレッドシートの作成
 - リリース申請issueをテンプレートから作成
-- [Release Procedure Sheet](https://docs.google.com/spreadsheets/d/1kNoUk3ZCr2rAPmf_xu87VxcVXrTo4Tlg/) に該当リリースのシートを作成
+- [Release Procedure Sheets](https://drive.google.com/drive/folders/1luZzkWaMYuBZ0ACmQmFzYmv5XPh4c_ST) に該当リリースのシートを作成
 - リリース申請issueにスプレッドシートへのリンクを記載、スプレッドシートにissueへのリンクを記載（双方向リンク）
 
 ### 7.4 リリース前テスト
@@ -272,14 +272,14 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
 | リリース内容・成果物 | GitHub Releases | release notes、配布物 |
 | リリースに含まれる変更の束 | GitHub Milestone | 対象issue/PRの一覧 |
 | 個別リリースの申請・承認・全体管理 | GitHub Issue（ラベル `release`） | リリース申請issueテンプレートを使用 |
-| 個別リリースの作業手順・チェックリスト・作業ログ | [Release Procedure Sheet](https://docs.google.com/spreadsheets/d/1kNoUk3ZCr2rAPmf_xu87VxcVXrTo4Tlg/)（リリースごとにシートを作成） | スプレッドシートで手順管理 |
+| 個別リリースの作業手順・チェックリスト・作業ログ | [Release Procedure Sheets](https://drive.google.com/drive/folders/1luZzkWaMYuBZ0ACmQmFzYmv5XPh4c_ST)（リリースごとにシートを作成） | スプレッドシートで手順管理 |
 
 ### 12.1 テンプレートの配置
 - Release request template（リリース申請issue用）
   - [[Release Procedure ‐ Release Request Template]]
   - `.github/ISSUE_TEMPLATE/release-request.md`
 - Release procedure template（リリース手順スプレッドシート用）
-  - [Release Procedure Sheet](https://docs.google.com/spreadsheets/d/1kNoUk3ZCr2rAPmf_xu87VxcVXrTo4Tlg/) 内のテンプレートシートを複製して使用
+  - [Release Procedure Sheets](https://drive.google.com/drive/folders/1luZzkWaMYuBZ0ACmQmFzYmv5XPh4c_ST) 内のテンプレートシート（`Release Procedure Sheet_Template`）を複製して使用
 
 ### 12.2 リリース履歴の参照方法
 - 過去のリリースを一覧する場合: ラベル `release` でissueをフィルタ
