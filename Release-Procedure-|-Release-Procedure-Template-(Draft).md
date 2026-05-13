@@ -1,3 +1,10 @@
+本ドキュメントは、`Release Procedure Template` の Draft である。
+
+issue template を想定して構成されているが、実際の運用では、スプレッドシート形式の手順資料の利用が想定される。
+- See: [リリース手順スプレッドシート](https://github.com/arayabrain/araya-optinist/wiki/Release-Procedure-Manual#52-%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E6%89%8B%E9%A0%86%E3%82%B9%E3%83%97%E3%83%AC%E3%83%83%E3%83%89%E3%82%B7%E3%83%BC%E3%83%88release-procedure)
+
+---
+
 ```
 ---
 name: Release Procedure (Detail)
