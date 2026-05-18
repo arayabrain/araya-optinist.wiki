@@ -1,7 +1,7 @@
 本ドキュメントは、本システムのリリース運用に関するポリシーと標準フローを定義する。
-個別リリースの実施は、本マニュアルに従い、リリース申請issueとリリース手順スプレッドシートを利用して行う。
+個別リリースの実施は、本マニュアルに従い、リリース申請issueとリリース手順シート（スプレッドシート形式）を利用して行う。
 
-設置場所の想定: GitHub Wiki（変わらない知識として保管。個別リリースのログはissue・スプレッドシートに残す）
+設置場所の想定: GitHub Wiki（変わらない知識として保管。個別リリースのログはissue・シートに残す）
 
 ---
 
@@ -19,7 +19,7 @@
 
 | 役割 | 責任範囲 |
 | --- | --- |
-| リリース担当者 (Release Engineer) | リリース申請issue・手順スプレッドシートの作成、作業実施、ログ記録、完了アナウンス |
+| リリース担当者 (Release Engineer) | リリース申請issue・手順シートの作成、作業実施、ログ記録、完了アナウンス |
 | リリース作業支援者 (Support Engineer) | リリース担当者の作業を支援する：準備や作業の分担 |
 | 承認者 (Approver) | 申請内容のレビューと承認、リリース判断、Medium以上のリリースの完了確認とissue close |
 | テスト担当者 (QA) | リリース前テストの実施と結果報告 |
@@ -53,7 +53,7 @@
 
 ---
 
-## 5. リリース管理の構成（issue + スプレッドシート）
+## 5. リリース管理の構成（申請issue + 手順シート）
 
 本運用では、1リリースにつき以下の2点を用意する。
 
@@ -63,23 +63,23 @@
 - 主な記載内容:
   - リリース概要（バージョン、種別、リスクレベル、実施日時、体制）
   - 対象ブランチ・コミットSHA・tag
-  - 関連リンク（GitHub Release、Milestone、テスト結果、リリース手順スプレッドシート）
+  - 関連リンク（GitHub Release、Milestone、テスト結果、リリース手順シート）
   - 影響範囲とリスク評価
   - 事前告知の状況
   - 承認チェックリストと承認記録
   - 完了報告
 
-### 5.2 リリース手順スプレッドシート（release procedure）
+### 5.2 リリース手順シート（release procedure）
 - 管理場所: [Release Procedure Sheets](https://drive.google.com/drive/folders/1luZzkWaMYuBZ0ACmQmFzYmv5XPh4c_ST) > `Release Procedure Sheet_Template`
 - 役割: リリース当日の作業手順とチェックリスト、作業ログ
-- リリースごとにシートを作成し、以下を記載する:
+- リリースごとに手順シートを作成し、以下を記載する:
   - 各ステップ（作業時間、担当者、作業内容、完了条件、チェック欄）
   - 切り戻し判断基準と切り戻し手順
   - 作業ログ
 
 ### 5.3 運用ルール
-- リリース申請issueの「関連リンク」に、該当リリースのスプレッドシートURLを必ず含める
-- スプレッドシート上にも、対応するリリース申請issueへのリンクを記載する（双方向リンク）
+- リリース申請issueの「関連リンク」に、該当リリースの手順シートURLを必ず含める
+- 手順シート上にも、対応するリリース申請issueへのリンクを記載する（双方向リンク）
 - リリース履歴を一覧する場合、ラベル `release` でissueを検索する
 
 ### 5.4 完了確認とissue closeのルール
@@ -119,13 +119,13 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
      ├─ 対象範囲の確定（Milestone整理、ブランチ/タグ確定）
      ├─ GitHub Release を pre-release で作成（release notes記載）
      ├─ リリース申請issueを作成
-     ├─ リリース手順スプレッドシートに該当リリースのシートを作成し、issueと相互リンク
+     ├─ リリース手順シートに該当リリースのシートを作成し、issueと相互リンク
      └─ ステージングでのテスト実施
             │
             ▼
 [2] 承認フロー
      ├─ リリース申請issueの承認チェックリストに基づきレビュー
-     │  （スプレッドシートの手順内容も承認対象として確認）
+     │  （手順シートの手順内容も承認対象として確認）
      └─ リリース申請issueで承認取得
             │
             ▼
@@ -135,8 +135,8 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
             │
             ▼
 [4] リリース作業実施
-     ├─ スプレッドシートの手順に従い作業実施・チェック欄を消し込み
-     ├─ 各ステップの作業ログをスプレッドシートに記録
+     ├─ 手順シートの手順に従い作業実施・チェック欄を消し込み
+     ├─ 各ステップの作業ログをシートに記録
      └─ 異常時は切り戻し判断基準に従い対応
             │
             ▼
@@ -172,10 +172,10 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
   - DBマイグレーションの有無
   - 想定ダウンタイムの有無
 
-### 7.3 issueとスプレッドシートの作成
+### 7.3 issueと手順シートの作成
 - リリース申請issueをテンプレートから作成
-- [Release Procedure Sheets](https://drive.google.com/drive/folders/1luZzkWaMYuBZ0ACmQmFzYmv5XPh4c_ST) に該当リリースのシートを作成
-- リリース申請issueにスプレッドシートへのリンクを記載、スプレッドシートにissueへのリンクを記載（双方向リンク）
+- [Release Procedure Sheets](https://drive.google.com/drive/folders/1luZzkWaMYuBZ0ACmQmFzYmv5XPh4c_ST) に該当リリースの手順シートを作成
+- リリース申請issueに手順シートへのリンクを記載、手順シートにissueへのリンクを記載（双方向リンク）
 
 ### 7.4 リリース前テスト
 ステージング環境で以下を実施し、結果を記録する:
@@ -187,10 +187,10 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
 
 ## 8. 承認の観点
 
-承認者はリリース申請issueにて以下を確認する。スプレッドシートの手順内容も承認対象として参照する。
+承認者はリリース申請issueにて以下を確認する。手順シートの手順内容も承認対象として参照する。
 
 - [ ] **リリース内容**: GitHub Release（pre-release）のrelease notesが妥当
-- [ ] **リリース手順（スプレッドシート）**: ステップ、所要時間、担当者、切り戻し手順が記載されている
+- [ ] **リリース手順シート**: ステップ、所要時間、担当者、切り戻し手順が記載されている
 - [ ] **Milestone**: 紐づく全issue/PRがclose済み・対象ブランチにマージ済み
 - [ ] **対象ブランチ/コミットSHA/tag**: 明示され、pre-releaseと一致している
 - [ ] **テスト結果**: ステージングでのテストが完了し、コミットSHAがリリース対象と一致
@@ -230,7 +230,7 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
 ### 10.2 判断と実行
 - リリース後の監視期間（通常30分〜2時間）内で、リリース担当者と承認者が判断する
 - 判断の猶予時間: 異常検知から30分以内に切り戻し or 継続調査を判断
-- 切り戻し手順は事前にリリース手順スプレッドシートに記載しておく
+- 切り戻し手順は事前にリリース手順シートに記載しておく
 
 ### 10.3 マイグレーションを伴う場合
 - 原則として **forward-only migration**（切り戻しは新たなパッチリリースで対応）を推奨
@@ -272,18 +272,18 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
 | リリース内容・成果物 | GitHub Releases | release notes、配布物 |
 | リリースに含まれる変更の束 | GitHub Milestone | 対象issue/PRの一覧 |
 | 個別リリースの申請・承認・全体管理 | GitHub Issue（ラベル `release`） | リリース申請issueテンプレートを使用 |
-| 個別リリースの作業手順・チェックリスト・作業ログ | [Release Procedure Sheets](https://drive.google.com/drive/folders/1luZzkWaMYuBZ0ACmQmFzYmv5XPh4c_ST)（リリースごとにシートを作成） | スプレッドシートで手順管理 |
+| 個別リリースの作業手順・チェックリスト・作業ログ | [Release Procedure Sheets](https://drive.google.com/drive/folders/1luZzkWaMYuBZ0ACmQmFzYmv5XPh4c_ST)（リリースごとに手順シートを作成） | 手順シートで手順管理 |
 
 ### 12.1 テンプレートの配置
 - Release request template（リリース申請issue用）
   - [[Release Procedure ‐ Release Request Template]]
   - `.github/ISSUE_TEMPLATE/release-request.md`
-- Release procedure template（リリース手順スプレッドシート用）
+- Release procedure template（リリース手順シート用）
   - [Release Procedure Sheets](https://drive.google.com/drive/folders/1luZzkWaMYuBZ0ACmQmFzYmv5XPh4c_ST) 内のテンプレートシート（`Release Procedure Sheet_Template`）を複製して使用
 
 ### 12.2 リリース履歴の参照方法
 - 過去のリリースを一覧する場合: ラベル `release` でissueをフィルタ
-- 特定リリースの作業詳細を見る場合: リリース申請issueからスプレッドシートへリンクをたどる
+- 特定リリースの作業詳細を見る場合: リリース申請issueから手順シートへリンクをたどる
 
 ---
 
@@ -293,4 +293,4 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
 | --- | --- | --- | --- |
 | 1.0 | YYYY-MM-DD | 初版作成 | |
 | 1.1 | YYYY-MM-DD | 案B（親issue + Sub-issue構造）に対応 | |
-| 1.2 | 2025-05-13 | リリース手順の管理を子issue（Sub-issue）からスプレッドシートへ移行 | |
+| 1.2 | 2025-05-13 | リリース手順の管理を子issue（Sub-issue）から手順シートへ移行 | |
