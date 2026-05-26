@@ -4,7 +4,7 @@
 | ---------------------------------------------- | ----------------- | ---- |
 | メインbranch                                   | main              | - 最新リリースバージョンに対応するbranch |
 | 直近開発用branch                               | develop-main      | - 直近のリリース対象を含む開発用branch |
-| 将来開発用branch                               | future            | - `develop-main` 以降のリリース対象を含む開発用branch<br />- リリースバージョンが確定するまでは、`feature` branchへの各pull requestのmergeは、保留する<br />- リリースバージョンが明確な場合は、 `future/{version}` というbranch名も利用可能 |
+| 将来開発用branch                               | future            | - `develop-main` 以降のリリース対象を含む開発用branch<br />- リリースバージョンが確定するまでは、`future` branchへの各pull requestのmergeは、保留する<br />- リリースバージョンが明確な場合は、 `future/{version}` というbranch名も利用可能 |
 | 旧バージョン（更新終了）のメンテナンス用branch | support/{version} | - `support/v0` (2026-5) … barebone-studio 2系 (python 3.9) との互換バージョン、closed |
 
 #### branch 階層
@@ -12,8 +12,8 @@
 ```
 main
 +- develop-main
-   +- feature
-   +- feature/{vesion}
+   +- future
+   +- future/{vesion}
 
 support/{version}
 ```
