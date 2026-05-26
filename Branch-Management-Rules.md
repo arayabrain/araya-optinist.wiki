@@ -13,7 +13,7 @@
 main
 +- develop-main
    +- future
-   +- future/{vesion}
+   +- future/{version}
 
 support/{version}
 ```
