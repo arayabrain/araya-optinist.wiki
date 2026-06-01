@@ -120,7 +120,7 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
      └─ リリース手順シートに該当リリースのシートを作成し、issueと相互リンク
             │
             ▼
-[2] dev環境でのリリース前テスト                          [Low: D-2 / Medium: D-5〜D-3 / High: D-6〜D-4]
+[2] dev環境でのリリース前テスト                          [承認前までに完了]
      ├─ Medium / High: System test cases（2〜3日）
      │     影響範囲外と判断できる領域は省略可（省略根拠を手順シートに記録）
      └─ Low:           Release test cases（約1日）
@@ -169,8 +169,8 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
 | フェーズ                | Low                              | Medium                                | High                                  |
 | ------------------- | -------------------------------- | ------------------------------------- | ------------------------------------- |
 | 事前準備                | テスト開始までに完了                       | テスト開始までに完了                            | テスト開始までに完了                            |
-| dev環境テスト            | Release test cases / 約1日（D-2）    | System test cases / 2〜3日（D-5 〜 D-3） | System test cases / 2〜3日（D-6 〜 D-4） |
-| 承認                  | テスト完了後・告知前（通常 D-1）              | テスト完了後・告知前（通常 D-2）                  | テスト完了後・告知前（通常 D-3）                  |
+| dev環境テスト            | Release test cases / 約1日           | System test cases / 2〜3日             | System test cases / 2〜3日             |
+| 承認                  | テスト完了後・告知前                       | テスト完了後・告知前                          | テスト完了後・告知前                          |
 | 事前告知                | 9.2 参照                            | 9.2 参照                                | 9.2 参照                                |
 | リリース作業              | D-0                              | D-0                                   | D-0（メンテナンスウィンドウ内）                     |
 | リリース直後監視            | 11.2 参照                           | 11.2 参照                                | 11.2 参照                                |
@@ -206,11 +206,11 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
  
 リスクレベルに応じてテスト種別を選択し、**development 環境**で実施する。
  
-| リスクレベル | テスト種別               | 実施環境            | 所要日数  | 想定タイミング         |
-| ------ | ------------------- | --------------- | ----- | --------------- |
-| Low    | Release test cases  | development 環境 | 約1日    | D-2             |
-| Medium | System test cases   | development 環境 | 2〜3日   | D-5 〜 D-3       |
-| High   | System test cases   | development 環境 | 2〜3日   | D-6 〜 D-4       |
+| リスクレベル | テスト種別               | 実施環境            | 所要日数  | 完了タイミング              |
+| ------ | ------------------- | --------------- | ----- | -------------------- |
+| Low    | Release test cases  | development 環境 | 約1日    | 承認前まで               |
+| Medium | System test cases   | development 環境 | 2〜3日   | 承認前まで（告知は 9.2 参照） |
+| High   | System test cases   | development 環境 | 2〜3日   | 承認前まで（告知は 9.2 参照） |
  
 #### 7.4.2 System test cases の省略について（Medium / High 共通）
  
@@ -346,6 +346,7 @@ System test cases は網羅的だが時間がかかるため、以下の条件�
  
 - 過去のリリースを一覧する場合: ラベル `release` でissueをフィルタ
 - 特定リリースの作業詳細を見る場合: リリース申請issueから手順シートへリンクをたどる
+
 ---
  
 ## 13. 改訂履歴
