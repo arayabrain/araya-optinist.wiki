@@ -89,9 +89,10 @@
 - **Medium / High**: リリース担当者の完了報告 → 承認者が確認して `Release confirmed` コメント後にclose（承認者の確認完了までissueはcloseしない）
 詳細フローは **11.4** 参照。
  
-### 5.5 GitHub Projectsによるステータス管理（推奨）
+### (Appendix) GitHub Projectsによるステータス管理（例）
  
-GitHub Issue は Open / Closed の2状態しか持たないため、リリースフローの進行状況を追跡するには **GitHub Projects** の利用を推奨する。
+GitHub Issue は Open / Closed の2状態しか持たないため、リリースフローの進行状況を追跡するには **GitHub Projects** の利用を検討することもできる。
+以下、構成の例を記載する。
  
 - リリース管理用の Project を作成し、リリース申請issueを追加する
 - カスタムステータスフィールド（Single select）に以下の値を定義する:
