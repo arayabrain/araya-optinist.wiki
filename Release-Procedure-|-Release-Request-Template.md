@@ -98,10 +98,12 @@ assignees: ''
 - [ ] 紐づくPRが対象ブランチにマージ済みである
 - [ ] 対象ブランチに意図しないコミットが混入していない
 
-### 対象ブランチ/コミットSHA/tag
+### 対象ブランチ/コミットSHA/version tag
+- [ ] version fileが更新されている
+  - [pyproject.toml](https://github.com/arayabrain/araya-optinist/blob/develop-main/pyproject.toml) (`version = "x.x.x"`)
 - [ ] 対象コミットSHAが明示されている
 - [ ] pre-releaseのコミットSHAと一致している
-- [ ] tag名がバージョニングルールに沿っている
+- [ ] version tag名がバージョニングルールに沿っている
 
 ### テスト結果
 - [ ] ステージングでのテストが完了している
