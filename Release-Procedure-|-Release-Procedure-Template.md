@@ -47,9 +47,13 @@ assignees: ''
 
 ## 事前確認チェックリスト（作業開始前）
 
+- [ ] リリース素材の準備が完了している
+  - [ ] milestone の 全 Issue/PR が close、develop-main へマージ済み
+  - [ ] version file更新済 → [DEPLOYMENT_PROCEDURE.md#release-preparation](https://github.com/arayabrain/araya-optinist/blob/develop-main/infrastructure/documentation/DEPLOYMENT_PROCEDURE.md#release-preparation)
+- [ ] テストが完了している
+  - [ ] dev環境テスト（System / Release test cases）が完了している
+  - [ ] Buffer（不具合対応・再テスト）が完了している
 - [ ] リリース申請issueで承認を取得済み
-- [ ] dev環境テスト（System / Release test cases）が完了し、結果リンクが上記ヘッダに記載されている
-- [ ] Buffer（不具合対応・再テスト）が完了している
 - [ ] 必要な事前告知を実施済み
 - [ ] 関係者全員が作業開始時刻を認識している
 - [ ] 開始アナウンス済み（Slack等）
