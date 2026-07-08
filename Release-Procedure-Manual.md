@@ -63,7 +63,7 @@
 - 役割: リリースの申請・承認・全体管理
 - 主な記載内容:
   - リリース概要（バージョン、種別、リスクレベル、実施日時、体制）
-  - 対象ブランチ・コミットSHA・tag
+  - 対象ブランチ・コミットSHA・version tag
   - 関連リンク（GitHub Release、Milestone、テスト結果、リリース手順シート）
   - 影響範囲とリスク評価
   - 事前告知の状況
@@ -193,8 +193,10 @@ GitHub Issue は Open / Closed の2状態しか持たないため、リリース
 ### 7.1 リリース対象の確定
  
 - リリース対象ブランチ（例: `main`）
-- リリース対象コミットSHA（承認後の追加コミット混入を防ぐため、SHA単位で固定）
-- 付与するtag（例: `v1.4.0`）
+- リリース対象コミットSHA
+  - 承認後の追加コミット混入を防ぐため、SHA単位で固定
+  - version file の更新コミットも含む → [DEPLOYMENT_PROCEDURE.md#release-preparation](https://github.com/arayabrain/araya-optinist/blob/develop-main/infrastructure/documentation/DEPLOYMENT_PROCEDURE.md#release-preparation)
+- 付与するversion tag（例: `v1.4.0`）
 - リリースに含めるMilestone（紐づくissue/PRがすべてcloseされていること）
 ### 7.2 GitHub Release（pre-release）の作成
  
@@ -248,7 +250,7 @@ System test cases は網羅的だが時間がかかるため、以下の条件�
 **リリース内容**
 - [ ] GitHub Release（pre-release）のrelease notesが妥当
 - [ ] Milestone: 紐づく全issue/PRがclose済み・対象ブランチにマージ済み
-- [ ] 対象ブランチ / コミットSHA / tag が明示され pre-release と一致
+- [ ] 対象ブランチ / コミットSHA / version tag が明示され pre-release と一致
 - [ ] 影響範囲とリスクレベルの評価が妥当
 
 **テスト**
